@@ -13,7 +13,10 @@ Si no tenía ocupaciones o estas se han borrado (porque se pedía forzar), en lu
 
 Importante: En caso de éxito, devolver un mensaje detallado resumiendo el albergue cerrado, cuántas ocupaciones se han eliminado, los o las clientes que se han eliminado por quedarse sin reservas y cuáles se han conservado porque siguen alojados en otros albergues.
 
-borrarAlbuergueDTO:
+
+MI ANÁLISIS
+
+BorrarAlbuergueDTO:
 
 	- string idAlbergue 
 	- bool forzarBorrado
@@ -21,20 +24,23 @@ borrarAlbuergueDTO:
 AlberguesController:
 
 	Flujo:
-	- Comprobar que el nombre del albergue no esté vacío
-	- Si forzarBorrado llega null, pasarlo a false
-	- Ejecutar el método del repositorio
+	- [x] Comprobar que el id del albergue no esté vacío
+	- [x] Si forzarBorrado llega null, pasarlo a false
+	- [x] Ejecutar el método del repositorio
+	- [x] Devolver lo correspondiente en cada caso
 
 AlberguesRepository:
 
 	Flujo:
-	- Comprobar la existencia del albergue. No existe -> 404
-	- 
+	-[x] Comprobar la existencia del albergue. No existe -> 404
 	- Si forzarBorrado es false:
 		- Si hay ocupaciones:
-			- Devolver 409 Conflict indicando cuántas reservas activas hay y el número de personas
-		- Si no :
-			- Marcar el albergue como cerrado
+			-[x] Devolver 409 Conflict indicando cuántas reservas activas hay y el número de personas
 	- Si forzarBorrado es true:
-		- Borrar 
+		-[x] Borrar todas las ocupaciones del albergue.
+		-[x] Revisar por cada cliente si tras borrar se ha quedado sin ocupaciones
+		-[x] If si: eliminarlo de clientes 
+	-[x] Marcar el albergue como cerrado.
+	-[x] Devolver mensaje 
+		
 		

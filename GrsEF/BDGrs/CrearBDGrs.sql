@@ -14,6 +14,7 @@ CREATE TABLE [dbo].[Albergues](
 	[Nombre] [nvarchar](50) NOT NULL,
 	[TotalPlazas] [int] NOT NULL,
 	[Precio] [real] NOT NULL,
+	[Cerrado] [bit] NOT NULL CONSTRAINT [DF_Albergues_Cerrado] DEFAULT 0,
  CONSTRAINT [PK_Albergues] PRIMARY KEY CLUSTERED 
 (
 	[Id] ASC

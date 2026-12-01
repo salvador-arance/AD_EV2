@@ -24,6 +24,11 @@ namespace GrsEF.Repositories
                 return ($"El albergue {clienteOcupacionDTO.NombreAlbergue} no existe.", null);
             }
 
+            if (albergue.Cerrado)
+            {
+                return ($"El albergue {clienteOcupacionDTO.NombreAlbergue} está cerrado.", null);
+            }
+
             int plazasOcupadas = _bdGrsContext.Ocupaciones
                 .Where(o => o.IdAlbergue == albergue.Id)
                 .Sum(o => o.CantPersonas);

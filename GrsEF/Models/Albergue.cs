@@ -14,6 +14,7 @@ public partial class Albergue
     public int TotalPlazas { get; set; }
 
     public float Precio { get; set; }
+    public bool Cerrado { get; set; }
 
     public virtual Zona IdZonaNavigation { get; set; } = null!;
 

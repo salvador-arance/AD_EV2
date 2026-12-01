@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 namespace GrsEF.Controllers
 {
     [ApiController]
-    [Route("api/Ocupaciones")]
+    [Route("api/ocupaciones")]
     public class ClientesOcupacionesController : ControllerBase
     {
         private readonly ClientesOcupacionesRepository _clientesOcupacionesRepository;
