@@ -33,17 +33,24 @@ namespace GrsEF.Repositories
             bool hayOcupaciones = albergue.Ocupaciones.Any();
             bool forzarBorrado = baD.ForzarBorrado;
 
+            if (hayOcupaciones && !forzarBorrado)
+            {
+                int numOcupaciones = albergue.Ocupaciones.Count();
+                int numPersonas = albergue.Ocupaciones.Sum(o => o.CantPersonas);
+
+                return (409, $"ERROR: Hay {numOcupaciones} reservas activas y {numPersonas} personas alojadas.");
+            }
+
             if (forzarBorrado)
             {
                 List<string> dnisAfectados = albergue.Ocupaciones.Select(o => o.Dni).Distinct().ToList();
 
-                int rows = _bdGrsContext.Ocupaciones
-                    .Where(o => o.IdAlbergue == albergue.Id)
-                    .ExecuteDelete();
+                int numOcupacionesBorradas = albergue.Ocupaciones.Count;
+                _bdGrsContext.Ocupaciones.RemoveRange(albergue.Ocupaciones);
 
-                if (rows > 0)
+                if (numOcupacionesBorradas > 0)
                 {
-                    mensaje += $"Se han eliminado {rows} ocupaciones.";
+                    mensaje += $"Se han eliminado {numOcupacionesBorradas} ocupaciones.";
                 }
                 else
                 {
@@ -51,19 +58,16 @@ namespace GrsEF.Repositories
                 }
 
                 List<string> eliminados = [];
-                List<string> conservados = [];
 
                 foreach (string dni in dnisAfectados)
                 {
-                    if (_bdGrsContext.Ocupaciones.Any(o => o.Dni == dni))
+                    if (!(_bdGrsContext.Ocupaciones.Any(o => o.Dni == dni && o.IdAlbergue != albergue.Id)))
                     {
-                        conservados.Add(dni);
-                    }
-                    else
-                    {
-                        _bdGrsContext.Clientes
-                            .Where(c => c.Dni == dni)
-                            .ExecuteDelete();
+                        Cliente? cliente = _bdGrsContext.Clientes.SingleOrDefault(c => c.Dni == dni);
+                        if (cliente != null)
+                        {
+                            _bdGrsContext.Clientes.Remove(cliente);
+                        }
                         eliminados.Add(dni);
                     }
                 }
@@ -75,16 +79,6 @@ namespace GrsEF.Repositories
                 else
                 {
                     mensaje += " No se han eliminado clientes.";
-                }
-            }
-            else 
-            {
-                if (hayOcupaciones)
-                {
-                    int numOcupaciones = albergue.Ocupaciones.Count();
-                    int numPersonas = albergue.Ocupaciones.Sum(o => o.CantPersonas);
-
-                    return (409, $"ERROR: Hay {numOcupaciones} reservas activas y {numPersonas} personas alojadas.");
                 }
             }
 
