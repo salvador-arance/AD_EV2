@@ -44,7 +44,10 @@ namespace GrsEF.Controllers
                 return NotFound(new RespuestaError(codigo, mensaje));
             }
 
-            return StatusCode(codigo, mensaje);
+            return StatusCode(codigo, new
+            {
+                resultado = mensaje,
+            });
         }
     }
 }
