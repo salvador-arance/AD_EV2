@@ -1,0 +1,41 @@
+@TiendaConMongoDB_HostAddress = http://localhost:5224
+
+
+### Obtener todos los productos
+GET {{TiendaConMongoDB_HostAddress}}/productos/
+Accept: application/json
+
+
+### Obtener un producto por ID
+GET {{TiendaConMongoDB_HostAddress}}/productos/6b081d688a58fbbec6bfda53
+Accept: application/json
+
+
+### Obtener un producto por nombre
+
+GET {{TiendaConMongoDB_HostAddress}}/productos/nombre/Ratón%20Inalámbrico
+Accept: application/json
+
+### Crear un nuevo producto
+POST {{TiendaConMongoDB_HostAddress}}/productos
+Content-Type: application/json
+
+{
+  "nombre": "Ratón Inalámbrico",
+  "categoria": "Informática",
+  "precio": 5.50,
+  "stock": 40,
+  "etiquetas": ["periféricos", "oficina"]
+}
+
+###
+POST {{TiendaConMongoDB_HostAddress}}/productos
+Content-Type: application/json
+
+{
+  "nombre": "Teclado",
+  "categoria": "Informática",
+  "precio": 125.50,
+  "stock": 42,
+  "etiquetas": ["periféricos", "oficina", "despacho"]
+}
